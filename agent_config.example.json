@@ -1,0 +1,7 @@
+{
+  "api_url": "ws://localhost:8080/ws",
+  "api_key": "your-api-key-here",
+  "name": "my-agent",
+  "auto_reconnect": true,
+  "log_level": "info"
+}

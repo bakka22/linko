@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Linko Minimal ACP Viewer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Linko Minimal</p>
+          <h1>ACP session browser</h1>
+          <p class="sub">
+            Local-only proof of concept for listing ACP sessions and replaying
+            full historical chats from OpenCode or Codex.
+          </p>
+        </div>
+        <button id="refreshAgents">Refresh agents</button>
+      </header>
+      <p id="clientVersion" class="eyebrow">Client build: pending</p>
+
+      <main class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Agents</h2>
+          </div>
+          <div id="agents" class="stack"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Sessions</h2>
+            <span id="sessionMeta" class="muted">Select an agent first</span>
+          </div>
+          <form id="createSessionForm" class="create-session-form">
+            <label class="field">
+              <span>Working directory</span>
+              <input
+                id="createSessionCwd"
+                name="cwd"
+                type="text"
+                placeholder="D:\\Projects\\linko"
+                autocomplete="off"
+              />
+            </label>
+            <label class="field">
+              <span>Optional title</span>
+              <input
+                id="createSessionTitle"
+                name="title"
+                type="text"
+                placeholder="New session"
+                autocomplete="off"
+              />
+            </label>
+            <label class="field checkbox-field">
+              <span>
+                <input id="createSessionCreateIfMissing" name="createIfMissing" type="checkbox" />
+                Create directory if it does not exist
+              </span>
+            </label>
+            <button id="createSessionButton" type="submit">Create session</button>
+          </form>
+          <div class="browser-panel">
+            <div class="browser-head">
+              <strong>D:\ directory browser</strong>
+              <div class="browser-actions">
+                <button id="browserUpButton" type="button">Up</button>
+                <button id="browserRefreshButton" type="button">Refresh</button>
+              </div>
+            </div>
+            <p id="browserPath" class="muted">D:\</p>
+            <div id="browserEntries" class="stack browser-entries"></div>
+          </div>
+          <div id="sessions" class="stack"></div>
+        </section>
+
+        <section class="panel transcript">
+          <div class="panel-head">
+            <h2>Transcript</h2>
+            <span id="transcriptMeta" class="muted">
+              Load a session to replay its chat
+            </span>
+          </div>
+          <div id="transcript" class="stack"></div>
+          <div class="permissions-panel">
+            <div class="panel-head mini">
+              <h3>Session Metadata</h3>
+              <span id="sessionMetadataMeta" class="muted">Waiting for session config</span>
+            </div>
+            <div id="sessionMetadataActions" class="stack"></div>
+            <div id="sessionMetadata" class="stack"></div>
+          </div>
+          <div class="permissions-panel">
+            <div class="panel-head mini">
+              <h3>Permissions</h3>
+              <span id="permissionMeta" class="muted">No pending requests</span>
+            </div>
+            <div id="permissions" class="stack"></div>
+          </div>
+          <form id="promptForm" class="prompt-form">
+            <label class="field">
+              <span>Prompt</span>
+              <textarea
+                id="promptInput"
+                placeholder="Ask the active session to do something..."
+              ></textarea>
+              <div id="mentionSuggestions" class="mention-suggestions" hidden></div>
+            </label>
+            <div class="prompt-actions">
+              <button id="promptSendButton" type="submit">Send prompt</button>
+              <button id="promptCancelButton" type="button" class="secondary-action">Stop turn</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel debug-panel">
+          <div class="panel-head">
+            <h2>Debug</h2>
+            <span id="debugMeta" class="muted">Live backend trace</span>
+          </div>
+          <div id="debug" class="stack debug-log"></div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+  </html>

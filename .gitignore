@@ -1,0 +1,20 @@
+.opencode/
+
+# Root/editor noise
+*.log
+*.tmp
+errors.txt
+Thumbs.db
+
+# Backend generated output
+backend/.dart_tool/
+backend/dist/
+backend/node_modules/
+backend/dev-server.log
+backend/dev-server.err.log
+
+# Flutter local artifacts
+flutter_app/linko/.dart_tool/
+flutter_app/linko/.flutter-plugins-dependencies
+flutter_app/linko/build/
+flutter_app/linko/.idea/
